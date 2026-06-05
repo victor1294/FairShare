@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group Expense Splitter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>FairShare </h1>
+            <p>Keep track of who owes what, simply.</p>
+        </header>
+
+        <main class="dashboard-grid">
+            <section class="card">
+                <h2>1. Add Group Member</h2>
+                <form id="member-form">
+                    <input type="text" id="member-name" placeholder="e.g., Alex" required>
+                    <button type="submit">Add Member</button>
+                </form>
+            </section>
+
+            <section class="card">
+                <h2>2. Log an Expense</h2>
+                <form id="expense-form">
+                    <div class="form-group">
+                        <label for="expense-desc">Description</label>
+                        <input type="text" id="expense-desc" placeholder="e.g., Fried Rice" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="expense-amount">Amount (₦)</label>
+                        <input type="number" id="expense-amount" min="0.01" step="0.01" placeholder="0.00" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expense-payer">Who Paid?</label>
+                        <select id="expense-payer" required>
+                            <option value="">-- Select Member --</option>
+                            </select>
+                    </div>
+                    
+                    <button type="submit">Log Expense</button>
+                </form>
+            </section>
+
+            <section class="card full-width">
+                <h2>3. Expense History</h2>
+                <ul id="expense-list" class="list-display">
+                    <li class="empty-state">No expenses logged yet.</li>
+                </ul>
+            </section>
+
+            <section class="card full-width primary-card">
+                <h2>4. Final Balances & Settlement</h2>
+                <div id="settlement-summary" class="list-display">
+                    <p class="empty-state">Add members and expenses to see who owes what.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
